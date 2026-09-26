@@ -1,0 +1,1806 @@
+/* EMERON THEME — Custom shell for ERPNext v15 */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap");
+
+/* ---- BRAND & TOKENS -------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --em-blue-50:  #eff8ff;
+  --em-blue-100: #d8ecff;
+  --em-blue-200: #b3d9ff;
+  --em-blue-500: #1a7fff;
+  --em-blue-600: #007bff;
+  --em-blue-700: #0060cf;
+  --em-blue-800: #003c85;
+
+  --em-gray-50:  #f8fafc;
+  --em-gray-100: #f1f5f9;
+  --em-gray-200: #e5e7eb;
+  --em-gray-300: #d1d5db;
+  --em-gray-400: #9ca3af;
+  --em-gray-500: #6b7280;
+  --em-gray-600: #4b5563;
+  --em-gray-700: #374151;
+  --em-gray-800: #1f2937;
+  --em-gray-900: #0f172a;
+
+  --em-primary: var(--em-blue-600);
+  --em-primary-dark: var(--em-blue-700);
+  --em-primary-light: var(--em-blue-50);
+
+  --em-sidebar-w: 260px;
+  --em-navbar-h: 56px;
+
+  /* Frappe overrides */
+  --primary: #007bff;
+  --primary-color: #007bff;
+  --btn-primary: #007bff;
+  --brand-color: #007bff;
+  --navbar-bg: #ffffff;
+  --navbar-height: 56px;
+  --bg-color: #f4f7fb;
+  --fg-color: #ffffff;
+  --subtle-fg: #f8fafc;
+  --sidebar-select-color: var(--em-blue-50);
+  --border-color: #e5e7eb;
+  --dark-border-color: #d1d5db;
+  --text-color: #111827;
+  --text-muted: #64748b;
+  --heading-color: #0f172a;
+}
+
+/* 1. BASE */
+html { overflow-x: hidden; }
+
+html,
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14px;
+  color: var(--em-gray-900);
+  background-color: var(--bg-color) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+}
+
+a { color: var(--em-primary); }
+a:hover { color: var(--em-primary-dark); text-decoration: none; }
+
+/* 2. SHELL — sidebar + main */
+.em-shell {
+  display: block;
+  min-height: 100vh;
+}
+
+.em-main {
+  margin-left: var(--em-sidebar-w);
+  min-height: 100vh;
+  transition: margin-left 0.25s ease;
+}
+
+body.em-sidebar-collapsed .em-main {
+  margin-left: 72px;
+}
+
+/* Hide Frappe's native workspace / list / form sidebar entirely */
+.layout-side-section,
+.desk-sidebar,
+.list-sidebar,
+.form-sidebar,
+.sidebar-toggle-btn {
+  display: none !important;
+}
+
+/* Full-width Frappe main content — naidapa style container-fluid */
+.main-section,
+.main-section > .container,
+.main-section > .container-fluid,
+#body,
+#body > .container,
+#body > .container-fluid,
+#body > .content,
+#body > .content > .container,
+#body > .content > .container-fluid,
+.page-container,
+.page-body,
+.page-body.container,
+.page-head > .container,
+.page-head > .container-fluid {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Frappe's row/col grid — collapse since sidebar is gone */
+.main-section > .container > .row,
+.page-container .row,
+.container.page-body > .row {
+  --bs-gutter-x: 0 !important;
+  margin: 0 !important;
+}
+
+.layout-main-section-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  flex: 1 !important;
+}
+
+/* The desk main body — take full available height, edge-to-edge */
+.main-section,
+#body,
+.page-container {
+  background: var(--bg-color) !important;
+  min-height: calc(100vh - var(--em-navbar-h)) !important;
+}
+
+/* 3. SIDEBAR CONTAINER */
+.em-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--em-sidebar-w);
+  background: #ffffff;
+  border-right: 1px solid var(--em-gray-200);
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 1px 0 6px rgba(15, 23, 42, 0.03);
+  transition: width 0.25s ease;
+}
+
+body.em-sidebar-collapsed .em-sidebar {
+  width: 72px;
+}
+
+/* --- Brand block --- */
+.em-sidebar-brand {
+  height: var(--em-navbar-h);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--em-gray-200);
+  flex-shrink: 0;
+}
+
+.em-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none !important;
+  overflow: hidden;
+}
+
+.em-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--em-blue-500) 0%, var(--em-blue-700) 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35);
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.em-brand-text {
+  font-size: 17px;
+  font-weight: 700;
+  font-family: "Cairo", "Inter", sans-serif;
+  background: linear-gradient(135deg, var(--em-blue-500), var(--em-blue-800));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.em-sidebar-collapsed .em-brand-text { display: none; }
+
+/* --- Search --- */
+.em-sidebar-search {
+  position: relative;
+  padding: 12px 14px 6px;
+  flex-shrink: 0;
+}
+
+.em-search-icon {
+  position: absolute;
+  left: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--em-gray-400);
+  pointer-events: none;
+}
+.em-search-icon svg { width: 14px; height: 14px; }
+
+.em-search-input {
+  width: 100%;
+  border: 1px solid var(--em-gray-200);
+  border-radius: 8px;
+  background: var(--em-gray-50);
+  font-size: 12px;
+  padding: 7px 10px 7px 32px;
+  color: var(--em-gray-800);
+  transition: all 0.15s ease;
+}
+
+.em-search-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--em-primary);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+body.em-sidebar-collapsed .em-sidebar-search { display: none; }
+
+/* --- Tabs --- */
+.em-sidebar-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 6px 14px 8px;
+  background: var(--em-gray-100);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.em-tab {
+  flex: 1;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--em-gray-600);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.em-tab:hover { color: var(--em-primary); }
+.em-tab.active {
+  background: #ffffff;
+  color: var(--em-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+.em-tab-icon svg { width: 12px; height: 12px; }
+
+body.em-sidebar-collapsed .em-sidebar-tabs { display: none; }
+
+/* --- Nav --- */
+.em-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px 0 24px;
+}
+
+.em-sidebar-nav::-webkit-scrollbar { width: 4px; }
+.em-sidebar-nav::-webkit-scrollbar-thumb { background: var(--em-gray-300); border-radius: 99px; }
+
+/* --- Nav Group ("Public", "My Workspaces") --- */
+.em-nav-group {
+  margin: 4px 10px 6px;
+  padding: 0;
+}
+
+.em-nav-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--em-gray-500);
+  cursor: pointer;
+  border-radius: 8px;
+  background: transparent;
+  transition: all 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  user-select: none;
+}
+
+.em-nav-group-title svg {
+  width: 12px;
+  height: 12px;
+  color: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.em-nav-group-title:hover {
+  background: var(--em-blue-50);
+  color: var(--em-primary);
+}
+
+.em-nav-group.em-group-collapsed .em-nav-group-title svg { transform: rotate(-90deg); }
+
+/* Group with active item */
+.em-nav-group.has-active > .em-nav-group-title {
+  background: linear-gradient(90deg, var(--em-blue-600), var(--em-blue-700));
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 123, 255, 0.25);
+}
+.em-nav-group.has-active > .em-nav-group-title svg { color: #ffffff; }
+
+body.em-sidebar-collapsed .em-nav-group-title { display: none; }
+
+/* --- Nav List --- */
+.em-nav-list {
+  list-style: none;
+  padding: 4px 0 0;
+  margin: 0;
+  max-height: 3000px;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.em-nav-group.em-group-collapsed .em-nav-list {
+  max-height: 0;
+  padding: 0;
+}
+
+/* --- Nav Item --- */
+.em-nav-item {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.em-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  margin: 1px 0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--em-gray-700);
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.em-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+  color: var(--em-gray-500);
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+.em-nav-icon svg { width: 16px; height: 16px; }
+
+.em-nav-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.em-sidebar-collapsed .em-nav-label,
+body.em-sidebar-collapsed .em-nav-chevron { display: none; }
+body.em-sidebar-collapsed .em-nav-link { justify-content: center; padding: 8px; }
+body.em-sidebar-collapsed .em-nav-icon { margin-right: 0; }
+
+.em-nav-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--em-gray-400);
+  transition: transform 0.2s ease;
+  margin-left: auto;
+}
+.em-nav-chevron svg { width: 12px; height: 12px; }
+
+.em-nav-item.em-open > .em-nav-link .em-nav-chevron { transform: rotate(180deg); }
+
+/* --- Nav Link states --- */
+.em-nav-link:hover {
+  background: var(--em-blue-50);
+  color: var(--em-primary);
+}
+.em-nav-link:hover .em-nav-icon { color: var(--em-primary); }
+
+.em-nav-link.active {
+  background: linear-gradient(90deg, var(--em-blue-600), var(--em-blue-700)) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0, 123, 255, 0.25);
+}
+.em-nav-link.active .em-nav-icon,
+.em-nav-link.active .em-nav-chevron { color: #ffffff; }
+
+/* --- Nested children --- */
+.em-nav-children {
+  list-style: none;
+  padding: 2px 0 2px 20px;
+  margin: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.em-nav-item.em-open > .em-nav-children,
+.em-nav-item.has-active-child > .em-nav-children {
+  max-height: 2000px;
+}
+
+.em-nav-item.em-nav-child > .em-nav-link {
+  padding-left: 18px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--em-gray-600);
+  position: relative;
+}
+
+.em-nav-item.em-nav-child > .em-nav-link::before {
+  content: "–";
+  position: absolute;
+  left: 4px;
+  color: var(--em-gray-400);
+}
+
+.em-nav-item.em-nav-child > .em-nav-link .em-nav-icon { display: none; }
+
+.em-nav-item.em-nav-child > .em-nav-link.active {
+  background: var(--em-blue-50) !important;
+  color: var(--em-primary) !important;
+  box-shadow: none !important;
+  font-weight: 600;
+}
+.em-nav-item.em-nav-child > .em-nav-link.active::before {
+  content: "";
+  width: 3px;
+  height: 16px;
+  background: var(--em-primary);
+  border-radius: 3px;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  position: absolute;
+}
+
+body.em-sidebar-collapsed .em-nav-children { display: none; }
+
+/* 4. NAVBAR (Frappe's native — restyled) */
+.sticky-top {
+  z-index: 1030 !important;
+  background: #ffffff;
+}
+
+.navbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--em-gray-200) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+  height: var(--em-navbar-h) !important;
+  padding: 0 !important;
+}
+
+.navbar > .container {
+  padding: 0 20px !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Hide native navbar-home logo (we have brand in sidebar) */
+.navbar-home { display: none !important; }
+
+#navbar-breadcrumbs {
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 1;
+}
+#navbar-breadcrumbs .breadcrumb-item,
+#navbar-breadcrumbs li {
+  font-size: 13px;
+  color: var(--em-gray-500);
+  list-style: none;
+}
+#navbar-breadcrumbs .breadcrumb-item a,
+#navbar-breadcrumbs li a { color: var(--em-gray-500); }
+#navbar-breadcrumbs .breadcrumb-item a:hover,
+#navbar-breadcrumbs li a:hover { color: var(--em-primary); }
+
+.search-bar {
+  max-width: 380px !important;
+  margin: 0 12px !important;
+}
+.search-bar .awesomplete input {
+  border-radius: 10px !important;
+  border: 1px solid var(--em-gray-200) !important;
+  background: var(--em-gray-50) !important;
+  font-size: 13px !important;
+  height: 34px !important;
+  padding-left: 36px !important;
+}
+.search-bar .awesomplete input:focus {
+  background: #ffffff !important;
+  border-color: var(--em-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.12) !important;
+}
+
+.navbar .nav-item { margin-left: 2px !important; }
+.navbar .nav-link {
+  color: var(--em-gray-600) !important;
+  padding: 7px 10px !important;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+.navbar .nav-link:hover {
+  background: var(--em-gray-100) !important;
+  color: var(--em-gray-900) !important;
+}
+.navbar .vertical-bar { border-color: var(--em-gray-200) !important; height: 22px !important; }
+
+.dropdown-navbar-user .nav-link {
+  padding: 4px 4px 4px 8px !important;
+  background: var(--em-gray-50) !important;
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 20px !important;
+}
+.dropdown-navbar-user .avatar { width: 26px !important; height: 26px !important; }
+
+/* Sidebar toggle button (injected in navbar) */
+.em-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--em-gray-500);
+  cursor: pointer;
+  margin-right: 8px;
+  transition: all 0.15s ease;
+}
+.em-sidebar-toggle:hover {
+  background: var(--em-gray-100);
+  color: var(--em-primary);
+}
+.em-sidebar-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* 5. PAGE HEAD — sticky top bar with title + actions. */
+.page-head {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--em-gray-200) !important;
+  box-shadow: none !important;
+  padding: 8px 0 !important;
+  margin: 0 !important;
+  min-height: 56px !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  position: sticky !important;
+  top: var(--em-navbar-h) !important;
+  z-index: 1020 !important;
+  width: 100%;
+  overflow: visible !important;
+}
+.page-head .container,
+.page-head .container-fluid,
+.page-head-content {
+  max-width: 100% !important;
+  padding: 0 24px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 40px !important;
+}
+
+/* ---- Breadcrumbs (both inside page-head and inside navbar) ---- */
+.page-head .breadcrumb,
+.page-head-content .breadcrumb,
+.title-area .breadcrumb,
+#navbar-breadcrumbs .breadcrumb {
+  display: flex !important;
+  flex-wrap: wrap;
+  padding: 0 !important;
+  margin: 0 0 2px !important;
+  background: transparent !important;
+  font-size: 12px;
+  gap: 0;
+  list-style: none;
+}
+
+.breadcrumb-item,
+#navbar-breadcrumbs li {
+  font-size: 12px !important;
+  color: var(--em-gray-500) !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+.breadcrumb-item a,
+#navbar-breadcrumbs li a {
+  color: var(--em-gray-500) !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+.breadcrumb-item a:hover,
+#navbar-breadcrumbs li a:hover {
+  color: var(--em-primary) !important;
+}
+
+/* Chevron separator */
+.breadcrumb-item + .breadcrumb-item::before,
+#navbar-breadcrumbs li + li::before {
+  content: "›" !important;
+  padding: 0 6px !important;
+  color: var(--em-gray-400) !important;
+  font-size: 13px;
+}
+
+/* Give the title-area room for both breadcrumb (top) + title (bottom) */
+.page-title,
+.title-area {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px;
+  margin: 0 !important;
+}
+.page-head .row {
+  width: 100%;
+  margin: 0;
+  align-items: center;
+}
+
+.page-title .title-text {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--em-gray-900) !important;
+  letter-spacing: -0.3px;
+  margin: 0 !important;
+  line-height: 1.2;
+}
+.page-title .sub-heading {
+  font-size: 12px !important;
+  color: var(--em-gray-500) !important;
+}
+.page-title .title-area {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px;
+}
+
+.page-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px;
+  margin: 0 !important;
+  overflow: visible !important;
+  position: relative;
+}
+
+/* Button-groups and dropdown wrappers inside page-actions must let
+   their dropdown menus escape */
+.page-actions .btn-group,
+.page-actions .dropdown,
+.page-actions .menu-btn-group {
+  overflow: visible !important;
+  position: relative;
+}
+.page-actions .btn:not(.hide):not(.d-none) {
+  height: 32px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px;
+}
+.page-actions .btn-primary { padding: 6px 16px !important; }
+
+/* Icon-only buttons in header: reload, print, prev/next doc, menu (...) */
+.page-actions .icon-btn:not(.hide),
+.page-actions .btn.icon-btn:not(.hide),
+.page-actions .prev-btn:not(.hide),
+.page-actions .next-btn:not(.hide) {
+  height: 32px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--em-gray-200) !important;
+  background: #ffffff !important;
+  color: var(--em-gray-600) !important;
+  border-radius: 8px !important;
+  overflow: visible !important;
+}
+
+.page-actions .icon-btn:hover,
+.page-actions .btn.icon-btn:hover,
+.page-actions .prev-btn:hover,
+.page-actions .next-btn:hover {
+  background: var(--em-gray-50) !important;
+  color: var(--em-primary) !important;
+  border-color: var(--em-primary) !important;
+}
+
+/* Respect Frappe's .hide class — always take precedence.
+   Note: DO NOT add .d-none here — it breaks Bootstrap's responsive
+   utilities like `d-none d-sm-flex` (used by #navbar-breadcrumbs). */
+.hide,
+.btn.hide,
+.page-actions .hide,
+.page-actions .btn.hide {
+  display: none !important;
+}
+
+/* Force navbar breadcrumbs to render at desktop widths.
+   Using #id selector so we beat Bootstrap's class-based .d-none. */
+@media (min-width: 576px) {
+  ul#navbar-breadcrumbs,
+  #navbar-breadcrumbs.d-none,
+  #navbar-breadcrumbs {
+    display: flex !important;
+  }
+  .d-sm-flex   { display: flex   !important; }
+  .d-sm-block  { display: block  !important; }
+  .d-sm-inline { display: inline !important; }
+  .d-sm-inline-block { display: inline-block !important; }
+}
+@media (min-width: 768px) {
+  .d-md-flex   { display: flex   !important; }
+  .d-md-block  { display: block  !important; }
+  .d-md-inline { display: inline !important; }
+  .d-md-inline-block { display: inline-block !important; }
+}
+@media (min-width: 992px) {
+  .d-lg-flex   { display: flex   !important; }
+  .d-lg-block  { display: block  !important; }
+  .d-lg-inline { display: inline !important; }
+  .d-lg-inline-block { display: inline-block !important; }
+}
+@media (min-width: 1200px) {
+  .d-xl-flex   { display: flex   !important; }
+  .d-xl-block  { display: block  !important; }
+  .d-xl-inline { display: inline !important; }
+  .d-xl-inline-block { display: inline-block !important; }
+}
+
+/* DROPDOWN Z-INDEX — must beat everything below modals. */
+.dropdown-menu,
+.dropdown-menu.show,
+.navbar .dropdown-menu,
+.navbar .dropdown-menu.show,
+.page-actions .dropdown-menu,
+.page-actions .dropdown-menu.show,
+.btn-group .dropdown-menu,
+.btn-group .dropdown-menu.show,
+.dropdown-help .dropdown-menu,
+.dropdown-notifications .dropdown-menu,
+.dropdown-navbar-user .dropdown-menu,
+.awesomplete > ul,
+.link-select-dropdown,
+.autocomplete-suggestions {
+  z-index: 1500 !important;
+}
+
+/* Datepicker — same layer as dropdowns */
+.datepicker,
+.datepicker-dropdown,
+.datepicker.active,
+.dp-mode-day,
+.pika-single {
+  z-index: 1500 !important;
+}
+
+.modal { z-index: 2000 !important; }
+.modal-backdrop { z-index: 1990 !important; }
+.popover, .tooltip { z-index: 3000 !important; }
+
+/* GRID ROWS — remove unwanted highlight colors, keep text readable */
+
+/* Row modified indicator dot (orange) — hide, it's noisy */
+.grid-row .row-index-indicator,
+.grid-row .indicator.orange,
+.grid-body .grid-row > .row-index > .indicator {
+  display: none !important;
+}
+
+/* Link fields inside grid rows — normal text color, not the loud blue.
+   Explicitly opaque and visible so nothing else can hide them. */
+.grid-row a,
+.grid-row .link,
+.grid-row .grid-static-col a,
+.grid-row .frappe-control a {
+  color: var(--em-gray-900) !important;
+  text-decoration: none !important;
+  font-weight: 400 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: inline !important;
+}
+
+.grid-row a:hover,
+.grid-row .grid-static-col a:hover {
+  color: var(--em-primary) !important;
+  text-decoration: none !important;
+}
+
+/* Row-modified background tint — remove */
+.grid-row.grid-row-modified,
+.grid-row.editable-row,
+.grid-row.grid-row-selected {
+  background: #ffffff !important;
+}
+
+/* But keep the checkbox-selected state visible */
+.grid-row.grid-row-selected .grid-static-col {
+  background: var(--em-blue-50) !important;
+}
+
+/* Grid cells: keep text visible, no bg color */
+.grid-row .grid-static-col,
+.grid-row .col.grid-static-col {
+  background: transparent !important;
+  color: var(--em-gray-800) !important;
+}
+
+.grid-row .grid-static-col .static-area {
+  color: var(--em-gray-800) !important;
+  font-weight: 400 !important;
+}
+
+/* Make sure the SVG inside these buttons is visible + sized */
+.page-actions .btn svg,
+.page-actions .icon-btn svg,
+.page-actions .btn .icon,
+.page-actions .icon-btn .icon {
+  width: 16px !important;
+  height: 16px !important;
+  display: inline-block !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  color: inherit !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  flex-shrink: 0;
+}
+
+/* Some Frappe icon SVGs use <use> refs — make sure they render */
+.page-actions .btn svg use,
+.page-actions .icon-btn svg use {
+  stroke: currentColor !important;
+  fill: var(--icon-fill, transparent) !important;
+}
+
+/* Filled Frappe icons (es-solid-*) use fill, not stroke */
+.page-actions .btn svg.es-solid use,
+.page-actions .icon-btn svg.es-solid use {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+/* Dropdown caret button (...) menu */
+.page-actions .menu-btn-group,
+.page-actions .standard-actions {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Preview / prev / next buttons — make chevron visible */
+.page-actions .prev-btn svg,
+.page-actions .next-btn svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* 6. LAYOUT MAIN — edge-to-edge, no floating card */
+.layout-main-section-wrapper {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.layout-main-section {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.layout-main {
+  background: #ffffff !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Frappe list wrapper — no extra padding */
+.frappe-list,
+.form-page {
+  background: #ffffff !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.frappe-list-wrapper {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 6b. LIST FILTERS — the row with ID, Job Title, Company, Status */
+.list-row-container,
+.result,
+.result-list {
+  background: #ffffff !important;
+}
+
+/* Filter section above the list */
+.filter-section,
+.list-filters,
+.filters-section,
+.standard-filter-section,
+.list-view .list-filters {
+  background: var(--em-gray-50) !important;
+  border-bottom: 1px solid var(--em-gray-100) !important;
+  padding: 10px 24px !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-section .form-control,
+.list-filters .form-control,
+.standard-filter-section .form-control {
+  height: 32px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--em-gray-200) !important;
+  background: #ffffff !important;
+  font-size: 12px !important;
+  padding: 4px 10px !important;
+  min-width: 120px;
+}
+
+/* Filter action buttons (Filter, sort, refresh) */
+.filter-selector .btn,
+.list-filters .btn,
+.list-actions .btn {
+  height: 32px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  padding: 4px 10px !important;
+}
+
+/* Page body wrapper */
+.page-body {
+  background: #ffffff !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: calc(100vh - var(--em-navbar-h) - 56px) !important;
+  display: block !important;
+}
+
+/* Kill any weird top margin on the page's first child */
+.page-body > *:first-child,
+.layout-main > *:first-child {
+  margin-top: 0 !important;
+}
+
+/* Empty state (no rows) */
+.no-result,
+.msg-box {
+  padding: 60px 20px !important;
+  text-align: center !important;
+  min-height: 400px;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--em-gray-500);
+}
+.no-result img,
+.msg-box img { opacity: 0.5; max-width: 80px; margin-bottom: 12px; }
+
+/* List row: consistent horizontal padding */
+.list-row-head,
+.list-row {
+  padding: 12px 24px !important;
+}
+
+/* Pagination — stick to bottom, tidy */
+.list-paging-area {
+  padding: 12px 24px !important;
+  background: var(--em-gray-50) !important;
+  border-top: 1px solid var(--em-gray-100) !important;
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+}
+.list-paging-area .btn {
+  height: 28px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  padding: 3px 10px !important;
+}
+
+/* 7. FORMS */
+.form-tabs .nav-tabs {
+  border-bottom: 1px solid var(--em-gray-200) !important;
+  padding: 0 8px;
+  background: transparent;
+}
+.form-tabs .nav-link {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--em-gray-500) !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  padding: 11px 16px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.form-tabs .nav-link:hover { color: var(--em-primary) !important; }
+.form-tabs .nav-link.active {
+  color: var(--em-primary) !important;
+  border-bottom-color: var(--em-primary) !important;
+  background: var(--em-blue-50) !important;
+  border-radius: 8px 8px 0 0 !important;
+  font-weight: 600 !important;
+}
+
+.section-head {
+  color: var(--em-primary) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 12px 16px 8px !important;
+  margin: 0 0 6px !important;
+  background: linear-gradient(90deg, var(--em-blue-50), transparent) !important;
+  border-left: 3px solid var(--em-primary) !important;
+  border-radius: 0 8px 8px 0 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.form-section.card-section { border-bottom: 1px solid var(--em-gray-100) !important; padding: 8px 0 !important; }
+
+.frappe-control .control-label,
+.frappe-control label {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--em-gray-500) !important;
+  margin-bottom: 4px !important;
+}
+
+.frappe-control input:not([type="checkbox"]):not([type="radio"]),
+.frappe-control select,
+.frappe-control textarea {
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  color: var(--em-gray-900) !important;
+  background: #ffffff !important;
+  padding: 6px 10px !important;
+  min-height: 34px;
+}
+
+.frappe-control input:focus:not([type="checkbox"]):not([type="radio"]),
+.frappe-control select:focus,
+.frappe-control textarea:focus {
+  border-color: var(--em-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1) !important;
+  outline: none !important;
+}
+
+.frappe-control .like-disabled-input {
+  background: var(--em-gray-50) !important;
+  color: var(--em-gray-700) !important;
+}
+
+.grid-heading-row {
+  background: var(--em-gray-50) !important;
+  border-bottom: 1px solid var(--em-gray-200) !important;
+}
+.grid-heading-row .grid-head-col .static-area {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--em-gray-400) !important;
+  text-transform: uppercase;
+}
+.grid-row { border-bottom: 1px solid var(--em-gray-100) !important; }
+.grid-row:hover { background: var(--em-gray-50) !important; }
+
+/* Grid cells: allow overflow so autocomplete/link-picker dropdowns
+   escape the cell. Do NOT force display: block on .static-area —
+   Frappe toggles its visibility when editing vs viewing a row. */
+.grid-row .col.grid-static-col,
+.grid-row .grid-static-col,
+.grid-body .grid-row .col,
+.grid-body,
+.form-grid,
+.form-grid-container {
+  overflow: visible !important;
+}
+
+/* Static (read-only) view of a grid cell value —
+   ensure the text is always visible in the right color and doesn't
+   truncate. Preserve Frappe's own display toggling by NOT setting display. */
+.grid-row .col.grid-static-col .static-area,
+.grid-row .grid-static-col > .static-area,
+.grid-body .grid-row .static-area {
+  overflow: visible !important;
+  white-space: normal !important;
+  word-wrap: break-word;
+  word-break: break-word;
+  color: var(--em-gray-900) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-size: 13px !important;
+}
+
+/* Force any text/link inside the static area to render */
+.grid-row .static-area,
+.grid-row .static-area *:not(.indicator):not(svg):not(use) {
+  color: inherit !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Inputs / selects inside grid cells (edit mode) — text visible */
+.grid-row input,
+.grid-row select,
+.grid-row textarea,
+.grid-body input,
+.grid-body select,
+.grid-body textarea,
+.grid-static-col input,
+.grid-static-col select,
+.grid-static-col textarea {
+  color: var(--em-gray-900) !important;
+  background: transparent !important;
+  font-size: 13px !important;
+  padding: 4px 8px !important;
+  width: 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  min-height: unset !important;
+}
+
+.grid-row input:focus,
+.grid-row select:focus,
+.grid-row textarea:focus {
+  background: #ffffff !important;
+  border: 1px solid var(--em-primary) !important;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1) !important;
+  outline: none !important;
+}
+
+/* Row edit modal / grid-form: proper positioning */
+.grid-body .grid-form,
+.grid-row-open .grid-form,
+.grid-form {
+  position: relative !important;
+  z-index: 10;
+  background: #ffffff !important;
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+  padding: 12px !important;
+  margin: 8px 0 !important;
+}
+
+/* Grid form heading strip */
+.grid-form .grid-heading {
+  background: var(--em-gray-50) !important;
+  padding: 8px 10px !important;
+  border-radius: 6px !important;
+  margin-bottom: 8px;
+}
+
+/* Ensure parents don't clip pickers, autocomplete lists, or grid dropdowns */
+.frappe-control,
+.form-control,
+.form-group,
+.form-column,
+.form-section,
+.grid-static-col,
+.grid-static-col.editable-row {
+  overflow: visible !important;
+}
+
+/* Datepicker visual polish */
+.datepicker {
+  background: #ffffff !important;
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+  padding: 8px !important;
+}
+.datepicker .datepicker--nav {
+  border-bottom: 1px solid var(--em-gray-100);
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+}
+.datepicker .datepicker--cell.-current-,
+.datepicker .datepicker--cell.-selected- {
+  background: var(--em-primary) !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+}
+.datepicker .datepicker--cell:hover {
+  background: var(--em-blue-50) !important;
+  color: var(--em-primary) !important;
+  border-radius: 6px !important;
+}
+
+/* 8. BUTTONS */
+.btn-primary {
+  background: linear-gradient(135deg, var(--em-blue-500), var(--em-blue-700)) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  border-radius: 8px !important;
+  padding: 7px 16px !important;
+  box-shadow: 0 2px 6px rgba(0, 123, 255, 0.25) !important;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(135deg, var(--em-blue-600), var(--em-blue-800)) !important;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35) !important;
+  transform: translateY(-1px);
+}
+
+.btn-default {
+  background: #ffffff !important;
+  border: 1px solid var(--em-gray-300) !important;
+  color: var(--em-gray-700) !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 6px 14px !important;
+}
+.btn-default:hover {
+  background: var(--em-gray-50) !important;
+  border-color: var(--em-gray-400) !important;
+}
+
+.icon-btn {
+  border-radius: 8px !important;
+  border: 1px solid var(--em-gray-200) !important;
+  background: #ffffff !important;
+  color: var(--em-gray-500) !important;
+}
+.icon-btn:hover { background: var(--em-gray-50) !important; color: var(--em-gray-800) !important; }
+
+/* 9. LIST VIEW */
+.list-row {
+  border-bottom: 1px solid var(--em-gray-100) !important;
+  font-size: 13px !important;
+  padding: 12px 16px !important;
+}
+.list-row:hover { background: var(--em-blue-50) !important; }
+
+.list-row-head {
+  background: var(--em-gray-50) !important;
+  border-bottom: 1px solid var(--em-gray-200) !important;
+  border-radius: 10px 10px 0 0;
+}
+.list-row-head .list-header-col {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--em-gray-500) !important;
+  text-transform: uppercase !important;
+}
+
+.list-subject .level-item a {
+  font-weight: 600 !important;
+  color: var(--em-gray-900) !important;
+  font-size: 13px !important;
+}
+.list-subject .level-item a:hover { color: var(--em-primary) !important; }
+
+/* 10. INDICATOR PILLS */
+.indicator-pill {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 20px !important;
+  padding: 3px 10px !important;
+  border: none !important;
+}
+.indicator-pill.red,   .indicator-pill[data-color="red"]   { color: #dc2626 !important; background: #fef2f2 !important; }
+.indicator-pill.green, .indicator-pill[data-color="green"] { color: #059669 !important; background: #ecfdf5 !important; }
+.indicator-pill.blue,  .indicator-pill[data-color="blue"]  { color: var(--em-primary) !important; background: var(--em-blue-50) !important; }
+.indicator-pill.orange,.indicator-pill[data-color="orange"]{ color: #d97706 !important; background: #fffbeb !important; }
+.indicator-pill.yellow,.indicator-pill[data-color="yellow"]{ color: #b45309 !important; background: #fef3c7 !important; }
+.indicator-pill.gray,  .indicator-pill.grey                { color: #4b5563 !important; background: var(--em-gray-100) !important; }
+.indicator-pill.purple { color: #7c3aed !important; background: #f5f3ff !important; }
+
+/* Round indicator dot — used in modal headers, list statuses, etc. */
+.indicator,
+.indicator-right,
+.msg-title .indicator {
+  display: inline-block !important;
+  width: 8px !important;
+  height: 8px !important;
+  min-width: 8px !important;
+  min-height: 8px !important;
+  border-radius: 50% !important;
+  margin-right: 8px !important;
+  vertical-align: middle !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.indicator.red,      .indicator-right.red      { background: #ef4444 !important; }
+.indicator.green,    .indicator-right.green    { background: #10b981 !important; }
+.indicator.blue,     .indicator-right.blue     { background: var(--em-primary) !important; }
+.indicator.orange,   .indicator-right.orange   { background: #f59e0b !important; }
+.indicator.yellow,   .indicator-right.yellow   { background: #eab308 !important; }
+.indicator.gray,     .indicator-right.gray,
+.indicator.grey,     .indicator-right.grey     { background: var(--em-gray-400) !important; }
+.indicator.purple,   .indicator-right.purple   { background: #7c3aed !important; }
+.indicator.pink,     .indicator-right.pink     { background: #ec4899 !important; }
+.indicator.cyan,     .indicator-right.cyan     { background: #06b6d4 !important; }
+.indicator.black,    .indicator-right.black    { background: #0f172a !important; }
+.indicator.white,    .indicator-right.white    { background: #ffffff !important; border: 1px solid var(--em-gray-300) !important; }
+
+/* Modal header title with indicator — align nicely */
+.modal-header .title-section,
+.modal-header .fill-width {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px;
+}
+
+.modal-header .modal-title,
+.modal-header h4 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+  margin: 0 !important;
+}
+
+/* Message boxes (frappe.msgprint) */
+.msgprint,
+.msgprint-dialog .modal-body,
+.msgprint-dialog p {
+  color: var(--em-gray-800) !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+}
+
+.msgprint-dialog .modal-body {
+  padding: 20px !important;
+}
+
+/* Confirm-style dialog buttons */
+.msgprint-dialog .modal-footer .btn,
+.confirm-dialog .modal-footer .btn {
+  min-width: 80px;
+}
+
+/* Alert / toast messages */
+.desk-alert,
+.msg-box {
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+  border: 1px solid var(--em-gray-200) !important;
+}
+
+.desk-alert.red   { border-left: 3px solid #ef4444 !important; }
+.desk-alert.green { border-left: 3px solid #10b981 !important; }
+.desk-alert.blue  { border-left: 3px solid var(--em-primary) !important; }
+.desk-alert.orange{ border-left: 3px solid #f59e0b !important; }
+
+/* Modal close button */
+.modal-header .modal-actions .btn,
+.modal-header button.close {
+  background: transparent !important;
+  border: none !important;
+  color: var(--em-gray-500) !important;
+  padding: 4px !important;
+  border-radius: 6px !important;
+  height: 28px !important;
+  width: 28px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.modal-header .modal-actions .btn:hover,
+.modal-header button.close:hover {
+  background: var(--em-gray-100) !important;
+  color: var(--em-gray-900) !important;
+}
+.modal-header .modal-actions .btn svg,
+.modal-header button.close svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* Modal backdrop — softer overlay */
+.modal-backdrop.show,
+.modal-backdrop.in {
+  background: rgba(15, 23, 42, 0.45) !important;
+  opacity: 1 !important;
+}
+
+/* Modal body scrollbar tidy */
+.modal-body {
+  padding: 20px !important;
+  color: var(--em-gray-800);
+}
+
+/* 11. WIDGETS / SHORTCUTS / CARDS */
+.widget {
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  background: #ffffff !important;
+  transition: all 0.18s ease;
+}
+.widget:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+  transform: translateY(-1px);
+}
+
+.shortcut-widget-box {
+  background: linear-gradient(135deg, #ffffff 0%, var(--em-blue-50) 100%) !important;
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+.shortcut-widget-box::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--em-primary);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.shortcut-widget-box:hover {
+  border-color: var(--em-primary) !important;
+  box-shadow: 0 8px 24px rgba(0, 123, 255, 0.15) !important;
+  transform: translateY(-2px);
+}
+.shortcut-widget-box:hover::before { opacity: 1; }
+.shortcut-widget-box .widget-title {
+  font-weight: 600 !important;
+  color: var(--em-gray-900) !important;
+  font-size: 13px !important;
+}
+.shortcut-widget-box .indicator-pill {
+  background: var(--em-primary) !important;
+  color: #ffffff !important;
+}
+
+.number-card { border-radius: 12px !important; border: 1px solid var(--em-gray-200) !important; }
+.number-card .number-card-number {
+  color: var(--em-primary) !important;
+  font-weight: 800 !important;
+  font-size: 30px !important;
+}
+
+.links-widget-box {
+  background: #ffffff !important;
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+}
+.links-widget-box .widget-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--em-primary) !important;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--em-gray-100);
+}
+.links-widget-box .link-item {
+  padding: 6px 10px !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  color: var(--em-gray-700) !important;
+}
+.links-widget-box .link-item:hover {
+  background: var(--em-blue-50) !important;
+  color: var(--em-primary) !important;
+}
+
+/* 12. MODAL & DROPDOWN */
+.modal-content {
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.2) !important;
+}
+.modal-header { border-bottom: 1px solid var(--em-gray-100) !important; padding: 16px 20px !important; }
+.modal-title { font-size: 16px !important; font-weight: 600 !important; }
+.modal-footer { border-top: 1px solid var(--em-gray-100) !important; padding: 12px 20px !important; }
+
+.dropdown-menu {
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+  padding: 6px !important;
+  font-size: 13px !important;
+}
+.dropdown-item {
+  border-radius: 6px !important;
+  padding: 7px 12px !important;
+  color: var(--em-gray-700) !important;
+}
+.dropdown-item:hover, .dropdown-item:focus {
+  background: var(--em-blue-50) !important;
+  color: var(--em-primary) !important;
+}
+.dropdown-divider { border-top-color: var(--em-gray-100) !important; margin: 4px 0 !important; }
+
+/* 13. LOGIN PAGE — no shell */
+body[data-route="login"] .em-sidebar,
+body[data-route="login"] .em-main { display: initial; }
+body[data-route="login"] .em-main { margin-left: 0; }
+
+/* 14. SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--em-gray-300); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--em-gray-400); }
+
+/* 15. MISC */
+.notifications-unseen .badge,
+.badge-primary {
+  background: #ef4444 !important;
+  font-size: 10px !important;
+  border-radius: 99px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  padding: 0 4px !important;
+}
+
+.awesomplete ul {
+  border-radius: 10px !important;
+  border: 1px solid var(--em-gray-200) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+  padding: 5px !important;
+}
+.awesomplete ul li { border-radius: 6px !important; padding: 7px 12px !important; font-size: 13px !important; }
+.awesomplete ul li:hover, .awesomplete ul li[aria-selected="true"] {
+  background: var(--em-blue-50) !important;
+  color: var(--em-primary) !important;
+}
+
+.workspace-title,
+.widget-group .widget-group-head .widget-group-title {
+  color: var(--em-gray-900) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px;
+}
+.workspace-title { font-size: 22px !important; }
+.widget-group .widget-group-head .widget-group-title { font-size: 16px !important; }
+
+.frappe-card {
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--em-primary) !important;
+  outline-offset: 2px !important;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--em-primary); }
+
+/* 16. RESPONSIVE */
+@media (max-width: 991px) {
+  .em-sidebar { transform: translateX(-100%); transition: transform 0.25s ease; }
+  .em-sidebar.em-mobile-open { transform: translateX(0); }
+  .em-main { margin-left: 0 !important; }
+}
+
+/* 17. RTL */
+[dir="rtl"] .em-sidebar { left: auto; right: 0; border-right: none; border-left: 1px solid var(--em-gray-200); }
+[dir="rtl"] .em-main { margin-left: 0; margin-right: var(--em-sidebar-w); }
+
+/* 18. WORKSPACE "+" / ADD BUTTONS */
+
+/* Editor.js floating "+" toolbar next to blocks in edit mode */
+.ce-toolbar,
+.ce-toolbar__plus,
+.ce-toolbar__settings-btn,
+.ce-toolbar__actions,
+.ce-block__content .ce-toolbar {
+  z-index: 100 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+}
+
+/* Editor.js block-selector popover — must sit above page-head (1020)
+   and grid dropdowns (1500). Don't force visibility/opacity/display
+   — let Editor.js control its own show/hide state. */
+.ce-popover,
+.ce-popover--opened,
+.ce-popover__container,
+.ce-toolbox,
+.ce-toolbox--opened,
+.ce-conversion-toolbar,
+.ce-conversion-toolbar--showed,
+.ce-inline-toolbar,
+.ce-inline-toolbar--showed,
+.ce-settings {
+  z-index: 1700 !important;
+  pointer-events: auto !important;
+}
+
+/* Popover items must be clickable — pointer-events auto is critical
+   so clicks don't fall through to the shortcut cards behind. */
+.ce-popover__items,
+.ce-popover-item,
+.ce-popover__item {
+  pointer-events: auto !important;
+}
+
+/* Popover look */
+.ce-popover--opened,
+.ce-popover__container {
+  background: #ffffff !important;
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.15) !important;
+  padding: 6px !important;
+}
+
+.ce-popover-item {
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+  color: var(--em-gray-700) !important;
+  font-size: 13px !important;
+  cursor: pointer;
+}
+
+.ce-popover-item:hover,
+.ce-popover-item--focused,
+.ce-popover-item--active {
+  background: var(--em-blue-50) !important;
+  color: var(--em-primary) !important;
+}
+
+.ce-popover-item__title { font-weight: 500; }
+
+/* Popover parents must not clip */
+.codex-editor,
+.codex-editor__redactor,
+.ce-block,
+.ce-block__content {
+  overflow: visible !important;
+}
+
+/* Bring the "+" inside content area — Frappe defaults it to negative left */
+.codex-editor .ce-toolbar__actions {
+  left: 0 !important;
+  right: auto !important;
+}
+
+.ce-toolbar__plus,
+.ce-toolbar__settings-btn {
+  background: #ffffff !important;
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 8px !important;
+  color: var(--em-primary) !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+.ce-toolbar__plus:hover,
+.ce-toolbar__settings-btn:hover {
+  background: var(--em-blue-50) !important;
+  border-color: var(--em-primary) !important;
+}
+
+/* Extra left padding INSIDE the workspace (only) so editor.js + buttons
+   don't clip against our sidebar. Do NOT apply to form/list pages. */
+.workspace-page {
+  padding-left: 40px !important;
+}
+
+/* Only editor.js area needs overflow visible — not the whole layout,
+   because that breaks date pickers, row-edit modals, and dropdown menus */
+.codex-editor,
+.editor-js-container,
+.workspace-page .layout-main-section {
+  overflow: visible !important;
+}
+
+/* Workspace footer — "+ New" & "Edit" workspace controls */
+.workspace-footer {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px !important;
+  background: transparent !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.workspace-footer .btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  visibility: visible !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+}
+
+/* Add-card / add-shortcut floating buttons inside a workspace */
+.new-card-widget,
+.add-widget-btn,
+.btn-add-card,
+.btn-add-shortcut,
+.btn-add-chart,
+.btn-add-onboarding,
+.new-block-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: #ffffff !important;
+  border: 1px dashed var(--em-primary) !important;
+  color: var(--em-primary) !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+.new-card-widget:hover,
+.add-widget-btn:hover,
+.btn-add-card:hover,
+.btn-add-shortcut:hover,
+.btn-add-chart:hover {
+  background: var(--em-blue-50) !important;
+  border-style: solid !important;
+}
+
+/* Widget group "+" add button (visible when hovering group in edit mode) */
+.widget-group .widget-group-head .add-widget,
+.widget-group .add-widget-btn {
+  color: var(--em-primary) !important;
+  background: var(--em-blue-50) !important;
+  border-radius: 6px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  border: 1px solid var(--em-primary) !important;
+}

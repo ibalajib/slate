@@ -1,0 +1,412 @@
+{% extends "templates/web.html" %}
+
+{% block title %} Login — Emeron Infospace {% endblock %}
+
+{% block head_include %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+        background: #eff8ff;
+        background: linear-gradient(135deg, #eff8ff 0%, #d8ecff 55%, #b3d9ff 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 20px;
+    }
+
+    /* Background blobs */
+    .em-bg-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.35;
+        z-index: 0;
+        pointer-events: none;
+    }
+    .em-bg-blob.b1 { top: -120px;  left: -120px;  width: 380px; height: 380px; background: #1a7fff; }
+    .em-bg-blob.b2 { bottom: -140px; right: -120px; width: 420px; height: 420px; background: #007bff; }
+    .em-bg-blob.b3 { top: 40%; left: 45%;   width: 260px; height: 260px; background: #0060cf; opacity: 0.2; }
+
+    /* Dot grid */
+    .em-bg-dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(0, 96, 207, 0.08) 1.5px, transparent 1.5px);
+        background-size: 22px 22px;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* Hide Frappe defaults */
+    .page-card,
+    .navbar,
+    .footer,
+    footer,
+    .web-footer,
+    .website-footer,
+    header,
+    .website-nav,
+    .powered-by-footer,
+    .powered {
+        display: none !important;
+    }
+
+    /* Auth wrapper */
+    .em-auth-wrap {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 440px;
+        margin: 50px auto;
+    }
+
+    .em-auth-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 3.5rem 2.2rem 2rem;
+        box-shadow: 0 20px 60px rgba(0, 60, 133, 0.15),
+                    0 4px 20px rgba(0, 96, 207, 0.06);
+        position: relative;
+    }
+
+    /* Floating logo */
+    .em-logo-float {
+        position: absolute;
+        top: -32px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #1a7fff 0%, #0060cf 100%);
+        border-radius: 20px;
+        width: 68px;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 30px;
+        box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+        border: 4px solid #ffffff;
+        letter-spacing: -1px;
+        font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    .em-brand-line {
+        text-align: center;
+        margin-bottom: 8px;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #007bff;
+    }
+
+    .em-auth-card h3 {
+        text-align: center;
+        color: #0f172a;
+        font-weight: 700;
+        margin: 0 0 6px;
+        font-size: 1.55rem;
+        letter-spacing: -0.4px;
+    }
+
+    .em-auth-card p.em-subtitle {
+        text-align: center;
+        color: #64748b;
+        font-size: 0.88rem;
+        margin: 0 0 26px;
+        line-height: 1.5;
+    }
+
+    .em-auth-card .form-group {
+        margin-bottom: 14px;
+    }
+
+    .em-auth-card label {
+        font-size: 0.8rem;
+        color: #374151;
+        margin-bottom: 6px;
+        display: block;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    .em-auth-card .form-control {
+        border: 1.5px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px 14px;
+        width: 100%;
+        box-sizing: border-box;
+        transition: all 0.2s ease;
+        font-size: 0.92rem;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: inherit;
+    }
+
+    .em-auth-card .form-control::placeholder { color: #9ca3af; }
+
+    .em-auth-card .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.12);
+        outline: none;
+        background: #ffffff;
+    }
+
+    .em-auth-card .btn-primary {
+        background: linear-gradient(135deg, #1a7fff 0%, #0060cf 100%);
+        border: none;
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 0.95rem;
+        box-shadow: 0 4px 14px rgba(0, 123, 255, 0.3);
+        font-family: inherit;
+    }
+
+    .em-auth-card .btn-primary:hover {
+        background: linear-gradient(135deg, #0060cf 0%, #003c85 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+    }
+
+    .em-auth-card .btn-primary:active { transform: translateY(0); }
+
+    .em-row-inline {
+        font-size: 0.82rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        margin-top: 6px;
+    }
+
+    .em-remember {
+        color: #64748b;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        margin: 0;
+        font-weight: 500;
+    }
+    .em-remember input {
+        margin-right: 6px;
+        width: auto;
+        display: inline-block;
+        accent-color: #007bff;
+    }
+
+    .em-link {
+        color: #007bff;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    .em-link:hover { color: #0060cf; text-decoration: underline; }
+
+    .em-divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 22px 0 18px;
+        color: #94a3b8;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+    .em-divider::before, .em-divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid #e5e7eb;
+    }
+    .em-divider:not(:empty)::before { margin-right: 1em; }
+    .em-divider:not(:empty)::after  { margin-left: 1em; }
+
+    .em-social {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .em-social-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff !important;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.18s ease;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+    }
+    .em-social-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(15, 23, 42, 0.15); }
+    .em-social-btn.google   { background: #ea4335; }
+    .em-social-btn.facebook { background: #1877f2; }
+    .em-social-btn.github   { background: #24292e; }
+
+    .em-terms {
+        text-align: center;
+        font-size: 0.82rem;
+        margin-top: 16px;
+        color: #64748b;
+    }
+    .em-terms a { color: #007bff; text-decoration: none; font-weight: 500; }
+    .em-terms a:hover { text-decoration: underline; }
+
+    .em-footer-line {
+        text-align: center;
+        margin-top: 22px;
+        color: #94a3b8;
+        font-size: 0.75rem;
+        z-index: 10;
+        position: relative;
+    }
+
+    @media (max-width: 480px) {
+        .em-auth-card { padding: 2.8rem 1.4rem 1.6rem; border-radius: 16px; }
+        .em-logo-float { width: 60px; height: 60px; font-size: 26px; top: -28px; }
+    }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="em-bg-blob b1"></div>
+<div class="em-bg-blob b2"></div>
+<div class="em-bg-blob b3"></div>
+<div class="em-bg-dots"></div>
+
+<div class="em-auth-wrap">
+    <div class="em-auth-card">
+        <div class="em-logo-float">E</div>
+
+        <!-- Sign In -->
+        <section class="for-login">
+            <div class="em-brand-line">Emeron Infospace</div>
+            <h3>Welcome Back</h3>
+            <p class="em-subtitle">Sign in to your account to continue where you left off.</p>
+
+            <form class="form-signin form-login" role="form">
+                <div class="form-group">
+                    <label>Email address</label>
+                    <input type="text" id="login_email" class="form-control"
+                           placeholder="you@company.com" required autofocus autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login_password" class="form-control"
+                           placeholder="••••••••" required autocomplete="current-password">
+                </div>
+
+                <div class="em-row-inline">
+                    <label class="em-remember">
+                        <input type="checkbox" checked>
+                        Remember me
+                    </label>
+                    <a href="#forgot" class="em-link">Forgot Password?</a>
+                </div>
+
+                <button class="btn-primary btn-login" type="submit">Sign In</button>
+
+                {% if provider_logins %}
+                <div class="em-divider">OR</div>
+                <div class="em-social">
+                    {% for provider in provider_logins %}
+                    <a href="{{ provider.auth_url }}" class="em-social-btn {{ provider.name | lower }}" title="{{ provider.provider_name }}">
+                        {{ provider.icon | safe }}
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="em-terms">
+                    {% if not disable_signup %}
+                    <a href="#signup">Create an Account</a>
+                    {% endif %}
+                </div>
+            </form>
+        </section>
+
+        <!-- Sign Up -->
+        <section class="for-signup" style="display: none;">
+            <div class="em-brand-line">Emeron Infospace</div>
+            <h3>Create Account</h3>
+            <p class="em-subtitle">Get started with Emeron — build your workspace in minutes.</p>
+
+            <form class="form-signup" role="form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signup_fullname" class="form-control" placeholder="Jane Doe" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label>Email address</label>
+                    <input type="email" id="signup_email" class="form-control" placeholder="you@company.com" required>
+                </div>
+
+                <button class="btn-primary btn-signup" type="submit" style="margin-top: 12px;">Sign Up</button>
+
+                <div class="em-terms" style="margin-top: 22px;">
+                    Already have an account? <a href="#login">Sign In</a>
+                </div>
+            </form>
+        </section>
+
+        <!-- Forgot Password -->
+        <section class="for-forgot" style="display: none;">
+            <div class="em-brand-line">Emeron Infospace</div>
+            <h3>Forgot Password?</h3>
+            <p class="em-subtitle">Enter your email and we'll send you instructions to reset your password.</p>
+
+            <form class="form-forgot" role="form">
+                <div class="form-group" style="margin-bottom: 22px;">
+                    <label>Email address</label>
+                    <input type="email" id="forgot_email" class="form-control" placeholder="you@company.com" required autofocus>
+                </div>
+
+                <button class="btn-primary btn-forgot" type="submit">Send Reset Link</button>
+
+                <div class="em-terms" style="margin-top: 22px;">
+                    <a href="#login">← Back to Sign In</a>
+                </div>
+            </form>
+        </section>
+
+    </div>
+
+    <div class="em-footer-line">
+        © {{ frappe.utils.now_datetime().year }} Emeron Infospace · All rights reserved
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    window.disable_signup = {{ disable_signup and "true" or "false" }};
+</script>
+<script>{% include "templates/includes/login/login.js" %}</script>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
