@@ -38,7 +38,7 @@
   --brand-color: #007bff;
   --navbar-bg: #ffffff;
   --navbar-height: 56px;
-  --bg-color: #f4f7fb;
+  --bg-color: #e8edf4;
   --fg-color: #ffffff;
   --subtle-fg: #f8fafc;
   --sidebar-select-color: var(--em-blue-50);
@@ -47,6 +47,10 @@
   --text-color: #111827;
   --text-muted: #64748b;
   --heading-color: #0f172a;
+
+  /* Width reserved for Frappe's native form-side section (assignees,
+     attachments, tags, shared) when it's shown on form pages. */
+  --em-form-side-w: 260px;
 }
 
 /* 1. BASE */
@@ -75,6 +79,8 @@ a:hover { color: var(--em-primary-dark); text-decoration: none; }
 
 .em-main {
   margin-left: var(--em-sidebar-w);
+  padding-left: 8px;
+  padding-right: 8px;
   min-height: 100vh;
   transition: margin-left 0.25s ease;
 }
@@ -83,13 +89,21 @@ body.em-sidebar-collapsed .em-main {
   margin-left: 72px;
 }
 
-/* Hide Frappe's native workspace / list / form sidebar entirely */
+/* Hide Frappe's native workspace / list sidebars — we replace them with
+   our own left sidebar. Keep the form-sidebar visible (restyled below)
+   so Assigned-To / Attachments / Tags / Shared stay reachable. */
 .layout-side-section,
 .desk-sidebar,
 .list-sidebar,
-.form-sidebar,
 .sidebar-toggle-btn {
   display: none !important;
+}
+
+/* Re-show .layout-side-section only when it hosts a form-sidebar
+   (i.e. on a form page). :has() keeps the override surgical so list
+   and workspace side-sections stay hidden. */
+.layout-side-section:has(.form-sidebar) {
+  display: block !important;
 }
 
 /* Full-width Frappe main content — naidapa style container-fluid */
@@ -126,9 +140,17 @@ body.em-sidebar-collapsed .em-main {
 .layout-main-section-wrapper {
   margin: 0 !important;
   padding: 0 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+/* When no form side-section is present, let the main wrapper spread
+   edge-to-edge. When one IS present, Bootstrap's col grid shares the
+   row — don't force width:100% or it will squash the sidebar off. */
+.row.layout-main:not(:has(.layout-side-section .form-sidebar))
+  .layout-main-section-wrapper {
   width: 100% !important;
   max-width: none !important;
-  flex: 1 !important;
 }
 
 /* The desk main body — take full available height, edge-to-edge */
@@ -919,7 +941,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   height: 14px !important;
 }
 
-/* 6. LAYOUT MAIN — edge-to-edge, no floating card */
+/* 6. LAYOUT MAIN — white content "card" floating on the shaded page bg,
+   so forms, lists, and reports visibly separate from the chrome. */
 .layout-main-section-wrapper {
   padding: 0 !important;
   margin: 0 !important;
@@ -927,15 +950,33 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 
 .layout-main-section {
   background: #ffffff !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
+  border: 1px solid var(--em-gray-200) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
   padding: 0 !important;
-  margin: 0 !important;
+  margin: 12px 14px !important;
+  /* overflow intentionally visible so datepickers, autocomplete lists,
+     and the Editor.js block popover can escape the card edges. */
+}
+
+/* Round the top & bottom "chrome" strips inside the card (filter bar,
+   pagination) so they visually sit flush with the card's rounded edge. */
+.layout-main-section .filter-section:first-child,
+.layout-main-section .filter-selector:first-child,
+.layout-main-section .list-filters:first-child,
+.layout-main-section .standard-filter-section:first-child,
+.layout-main-section .page-body > *:first-child {
+  border-top-left-radius: 10px !important;
+  border-top-right-radius: 10px !important;
+}
+.layout-main-section .list-paging-area:last-child,
+.layout-main-section .page-body > *:last-child {
+  border-bottom-left-radius: 10px !important;
+  border-bottom-right-radius: 10px !important;
 }
 
 .layout-main {
-  background: #ffffff !important;
+  background: transparent !important;
   margin: 0 !important;
   padding: 0 !important;
 }
@@ -1564,6 +1605,86 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 }
 .dropdown-divider { border-top-color: var(--em-gray-100) !important; margin: 4px 0 !important; }
 
+/* 12b. FORM SIDE-SECTION — the native Frappe form sidebar (Assigned To,
+   Attachments, Tags, Reviews, Shared, Follow). Restyled to look like a
+   right-side companion card to the main form card. Only shown when a
+   .form-sidebar lives inside — list and workspace side-sections are
+   still hidden by the rule at the top. */
+.layout-side-section {
+  padding: 12px 14px 12px 0 !important;
+  flex: 0 0 var(--em-form-side-w);
+  max-width: var(--em-form-side-w);
+}
+
+.layout-side-section .form-sidebar {
+  display: block !important;
+  position: sticky;
+  top: calc(var(--em-navbar-h) + 68px);
+  background: #ffffff;
+  border: 1px solid var(--em-gray-200);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  max-height: calc(100vh - var(--em-navbar-h) - 90px);
+  overflow-y: auto;
+  font-size: 12px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.form-sidebar .sidebar-label,
+.form-sidebar .form-sidebar-stats .section-head,
+.form-sidebar .form-section .section-head {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: var(--em-gray-500) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 10px 0 6px !important;
+  background: transparent !important;
+  border-left: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.form-sidebar .form-assignments,
+.form-sidebar .form-attachments,
+.form-sidebar .form-tags,
+.form-sidebar .form-shared,
+.form-sidebar .form-reviews,
+.form-sidebar .form-sidebar-stats,
+.form-sidebar .form-document-info {
+  margin-bottom: 10px;
+}
+
+.form-sidebar .avatar { width: 22px !important; height: 22px !important; }
+
+.form-sidebar .add-attachment-btn,
+.form-sidebar .add-assignment-btn,
+.form-sidebar .add-tags-btn,
+.form-sidebar .add-review-btn,
+.form-sidebar .form-tags .btn,
+.form-sidebar .form-attachments .btn {
+  font-size: 12px !important;
+  color: var(--em-primary) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 2px 0 !important;
+}
+
+.form-sidebar .list-unstyled { padding-left: 0 !important; }
+.form-sidebar .attachment-row,
+.form-sidebar .assignment-row,
+.form-sidebar .tag-row {
+  padding: 4px 0 !important;
+  font-size: 12px !important;
+  color: var(--em-gray-700) !important;
+}
+
+/* Hide the mobile-only in-page sidebar toggle that Frappe injects for
+   small screens — our em-sidebar replaces it. */
+.layout-side-section .close-sidebar { display: none !important; }
+
 /* 13. LOGIN PAGE — no shell */
 body[data-route="login"] .em-sidebar,
 body[data-route="login"] .em-main { display: initial; }
@@ -1624,6 +1745,15 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--em-primary); }
   .em-sidebar { transform: translateX(-100%); transition: transform 0.25s ease; }
   .em-sidebar.em-mobile-open { transform: translateX(0); }
   .em-main { margin-left: 0 !important; }
+
+  /* Form side-section stacks and takes full width on small screens.
+     Hide it there — not enough room, and it would push the form down. */
+  .layout-side-section:has(.form-sidebar) {
+    display: none !important;
+  }
+
+  /* Reduce the floating-card side gaps on small screens */
+  .layout-main-section { margin: 8px 8px !important; }
 }
 
 /* 17. RTL */
@@ -1644,8 +1774,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--em-primary); }
   overflow: visible !important;
 }
 
-/* Editor.js block-selector popover — must sit above page-head (1020)
-   and grid dropdowns (1500). Don't force visibility/opacity/display
+/* Editor.js block-selector popover — must sit above page-head (1020),
+   grid dropdowns (1500), and any sibling widget-card that gains a
+   hover transform (which would otherwise create a stacking context
+   that paints over the popover). Don't force visibility/opacity/display
    — let Editor.js control its own show/hide state. */
 .ce-popover,
 .ce-popover--opened,
@@ -1657,7 +1789,46 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--em-primary); }
 .ce-inline-toolbar,
 .ce-inline-toolbar--showed,
 .ce-settings {
-  z-index: 1700 !important;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+}
+
+/* ANCHOR THE POPOVER TO THE RIGHT OF "+". Editor.js sets an inline
+   `transform: translateX(-50%)` and/or a negative `left` on .ce-popover
+   to center it on the "+" trigger. In Frappe's native layout the "+"
+   sits in a wide left gutter so there's room on the left. In our
+   full-width editor the "+" is close to the fixed sidebar's right edge,
+   so centering pushes half the popover *under* the sidebar — the
+   "hiding behind the background" symptom. Pin it to open to the right
+   of the trigger instead. */
+.ce-popover,
+.ce-popover--opened {
+  left: 0 !important;
+  right: auto !important;
+  transform: none !important;
+  margin-left: 36px !important;
+}
+
+/* IMPORTANT: don't make .codex-editor its own stacking context (no
+   `position:relative + z-index`), because that would trap the popover
+   inside the editor layer. Let the popover's z-index: 9999 escape to
+   the document root — and keep its ancestors as plain static blocks. */
+
+/* While a workspace is in edit mode, widget-card hover lifts (transform:
+   translateY) create new stacking contexts that can paint OVER an open
+   block-picker popover. Suppress them so clicks reach the popover. */
+.workspace-page .widget:hover,
+.workspace-page .shortcut-widget-box:hover,
+body:has(.ce-popover--opened) .widget:hover,
+body:has(.ce-popover--opened) .shortcut-widget-box:hover,
+body:has(.ce-popover--opened) .btn-primary:hover {
+  transform: none !important;
+}
+
+/* Every clickable node inside the popover must receive pointer events
+   even when it visually overlaps an underlying editor block. */
+.ce-popover--opened,
+.ce-popover--opened * {
   pointer-events: auto !important;
 }
 
