@@ -1,4 +1,4 @@
-<!-- Emeron Theme — /app template with server-rendered shell -->
+<!-- Slate — /app template with server-rendered shell -->
 <!DOCTYPE html>
 <html
     data-theme-mode="{{ desk_theme.lower() }}"
@@ -23,11 +23,11 @@
         {{ include_style(include) }}
     {%- endfor -%}
 </head>
-<body class="emeron-theme-active">
+<body class="slate-active">
     {% include "templates/includes/splash_screen.html" ignore missing %}
 
     <div class="em-shell">
-        {% include "emeron_theme/templates/includes/shell/sidebar.html" %}
+        {% include "slate/templates/includes/shell/sidebar.html" %}
 
         <div class="em-main">
             <div class="main-section">

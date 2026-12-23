@@ -1,4 +1,4 @@
-"""Emeron Theme — sidebar data + bootinfo hook."""
+"""Slate — sidebar data + bootinfo hook."""
 
 import frappe
 from frappe.desk.desktop import get_workspace_sidebar_items

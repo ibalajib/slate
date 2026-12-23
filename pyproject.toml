@@ -1,9 +1,9 @@
 [project]
-name = "emeron_theme"
+name = "slate"
 authors = [
-    { name = "Emeron Infospace", email = "ibalajib97@gmail.com"}
+    { name = "Balaji B", email = "ibalajib97@gmail.com"}
 ]
-description = "Emeron Custom ERPNext Theme"
+description = "Slate — a modern UI shell for Frappe / ERPNext"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]

@@ -1,4 +1,4 @@
-"""Emeron Theme — overrides Frappe's /app template to inject the shell."""
+"""Slate — overrides Frappe's /app template to inject the shell."""
 
 import json
 import re
@@ -8,7 +8,7 @@ import frappe.sessions
 from frappe import _
 from frappe.utils.jinja_globals import is_rtl
 
-from emeron_theme.api.sidebar import get_desktop_pages
+from slate.api.sidebar import get_desktop_pages
 
 SCRIPT_TAG_PATTERN = re.compile(r"\<script[^<]*\</script\>")
 CLOSING_SCRIPT_TAG_PATTERN = re.compile(r"</script\>")
@@ -64,12 +64,14 @@ def get_context(context):
         "app_name": (
             frappe.get_website_settings("app_name")
             or frappe.get_system_settings("app_name")
-            or "Emeron Infospace"
+            or "Slate"
         ),
         "menu_data": menu_data,
         "app_logo": boot.get("app_logo_url"),
-        "emeron_brand": "Emeron Infospace",
-        "emeron_logo_initial": "E",
+        # Brand defaults; deployments override by setting
+        # `slate_brand` / `slate_logo_initial` in site_config.json.
+        "slate_brand": frappe.conf.get("slate_brand") or "Slate",
+        "slate_logo_initial": frappe.conf.get("slate_logo_initial") or "S",
         "favicon": (
             frappe.get_website_settings("favicon")
             or "/assets/frappe/images/frappe-favicon.svg"

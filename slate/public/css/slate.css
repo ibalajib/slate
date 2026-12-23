@@ -1,8 +1,16 @@
-/* EMERON THEME — Custom shell for ERPNext v15 */
+/* SLATE — custom shell for Frappe / ERPNext v15 */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap");
 
-/* ---- BRAND & TOKENS -------------------------------------------- */
+/* ---- BRAND & TOKENS --------------------------------------------
+   Two layers of tokens:
+     1. Raw brand palette (blue-*, gray-*) — same in light & dark.
+     2. SEMANTIC tokens (surface, text, border, hover, …) — these
+        re-resolve when [data-theme="dark"] is set on <html>, which
+        is how light/dark switch without rewriting every rule.
+   Rules downstream should reach for the semantic tokens, not the
+   raw palette, so they theme automatically.
+*/
 :root,
 [data-theme="light"] {
   --em-blue-50:  #eff8ff;
@@ -31,26 +39,112 @@
   --em-sidebar-w: 260px;
   --em-navbar-h: 56px;
 
-  /* Frappe overrides */
+  /* --- SEMANTIC TOKENS (light defaults) --- */
+  --em-page-bg:        #e8edf4;             /* outer desk backdrop */
+  --em-surface:        #ffffff;             /* cards, sidebar, navbar, forms */
+  --em-surface-alt:    var(--em-gray-50);   /* zebra rows, filter strips */
+  --em-surface-muted:  var(--em-gray-100);  /* subtle hover tint */
+  --em-border:         var(--em-gray-200);  /* 1px dividers */
+  --em-border-strong:  var(--em-gray-300);  /* heavier borders */
+  --em-text:           var(--em-gray-900);  /* body text */
+  --em-text-muted:     #64748b;             /* labels, meta */
+  --em-text-subtle:    var(--em-gray-500);
+  --em-heading:        var(--em-gray-900);
+  --em-hover-bg:       var(--em-blue-50);
+  --em-hover-text:     var(--em-primary);
+  --em-input-bg:       #ffffff;
+  --em-input-disabled: var(--em-gray-50);
+  --em-shadow-sm:      0 1px 3px rgba(15, 23, 42, 0.05);
+  --em-shadow-md:      0 4px 12px rgba(15, 23, 42, 0.08);
+  --em-shadow-lg:      0 12px 28px rgba(15, 23, 42, 0.12);
+  --em-overlay:        rgba(15, 23, 42, 0.45);
+  --em-code-bg:        var(--em-gray-50);
+
+  /* Frappe overrides (light) */
   --primary: #007bff;
   --primary-color: #007bff;
   --btn-primary: #007bff;
   --brand-color: #007bff;
-  --navbar-bg: #ffffff;
+  --navbar-bg: var(--em-surface);
   --navbar-height: 56px;
-  --bg-color: #e8edf4;
-  --fg-color: #ffffff;
-  --subtle-fg: #f8fafc;
-  --sidebar-select-color: var(--em-blue-50);
-  --border-color: #e5e7eb;
-  --dark-border-color: #d1d5db;
-  --text-color: #111827;
-  --text-muted: #64748b;
-  --heading-color: #0f172a;
+  --bg-color: var(--em-page-bg);
+  --fg-color: var(--em-surface);
+  --subtle-fg: var(--em-surface-alt);
+  --sidebar-select-color: var(--em-hover-bg);
+  --border-color: var(--em-border);
+  --dark-border-color: var(--em-border-strong);
+  --text-color: var(--em-text);
+  --text-muted: var(--em-text-muted);
+  --heading-color: var(--em-heading);
 
   /* Width reserved for Frappe's native form-side section (assignees,
      attachments, tags, shared) when it's shown on form pages. */
   --em-form-side-w: 260px;
+}
+
+/* --- DARK THEME --- Frappe sets [data-theme="dark"] on <html> when
+   the user picks "Dark" under the theme switcher. We re-bind every
+   semantic token so that rules written against them flip automatically. */
+[data-theme="dark"] {
+  /* Palette: slightly warmer than pure slate so forms don't look sterile */
+  --em-blue-50:  #10233a;
+  --em-blue-100: #16304f;
+  --em-blue-200: #1f4b7e;
+  --em-blue-500: #4ea1ff;
+  --em-blue-600: #3b8fff;
+  --em-blue-700: #2778e0;
+  --em-blue-800: #1a5bb0;
+
+  --em-gray-50:  #1a2332;
+  --em-gray-100: #1f2a3c;
+  --em-gray-200: #2a3444;
+  --em-gray-300: #3b4a60;
+  --em-gray-400: #64748b;
+  --em-gray-500: #94a3b8;
+  --em-gray-600: #cbd5e1;
+  --em-gray-700: #e2e8f0;
+  --em-gray-800: #f1f5f9;
+  --em-gray-900: #f8fafc;
+
+  --em-primary: var(--em-blue-500);
+  --em-primary-dark: var(--em-blue-600);
+  --em-primary-light: var(--em-blue-50);
+
+  --em-page-bg:        #0b1220;
+  --em-surface:        #17202f;
+  --em-surface-alt:    #1a2332;
+  --em-surface-muted:  #1f2a3c;
+  --em-border:         #253143;
+  --em-border-strong:  #324056;
+  --em-text:           #e2e8f0;
+  --em-text-muted:     #94a3b8;
+  --em-text-subtle:    #64748b;
+  --em-heading:        #f1f5f9;
+  --em-hover-bg:       rgba(78, 161, 255, 0.12);
+  --em-hover-text:     var(--em-primary);
+  --em-input-bg:       #141c2a;
+  --em-input-disabled: #121926;
+  --em-shadow-sm:      0 1px 3px rgba(0, 0, 0, 0.35);
+  --em-shadow-md:      0 4px 12px rgba(0, 0, 0, 0.5);
+  --em-shadow-lg:      0 12px 28px rgba(0, 0, 0, 0.55);
+  --em-overlay:        rgba(0, 0, 0, 0.6);
+  --em-code-bg:        #0f1724;
+
+  /* Frappe overrides (dark) */
+  --primary: var(--em-primary);
+  --primary-color: var(--em-primary);
+  --btn-primary: var(--em-primary);
+  --brand-color: var(--em-primary);
+  --navbar-bg: var(--em-surface);
+  --bg-color: var(--em-page-bg);
+  --fg-color: var(--em-surface);
+  --subtle-fg: var(--em-surface-alt);
+  --sidebar-select-color: var(--em-hover-bg);
+  --border-color: var(--em-border);
+  --dark-border-color: var(--em-border-strong);
+  --text-color: var(--em-text);
+  --text-muted: var(--em-text-muted);
+  --heading-color: var(--em-heading);
 }
 
 /* 1. BASE */
@@ -89,21 +183,15 @@ body.em-sidebar-collapsed .em-main {
   margin-left: 72px;
 }
 
-/* Hide Frappe's native workspace / list sidebars — we replace them with
-   our own left sidebar. Keep the form-sidebar visible (restyled below)
-   so Assigned-To / Attachments / Tags / Shared stay reachable. */
+/* Hide Frappe's native workspace / list / form sidebars entirely.
+   The form-sidebar DOM is kept in place (not removed), so we can
+   programmatically trigger its native actions from the compact chip
+   buttons we inject into the page-head title area. */
 .layout-side-section,
 .desk-sidebar,
 .list-sidebar,
 .sidebar-toggle-btn {
   display: none !important;
-}
-
-/* Re-show .layout-side-section only when it hosts a form-sidebar
-   (i.e. on a form page). :has() keeps the override surgical so list
-   and workspace side-sections stay hidden. */
-.layout-side-section:has(.form-sidebar) {
-  display: block !important;
 }
 
 /* Full-width Frappe main content — naidapa style container-fluid */
@@ -140,17 +228,9 @@ body.em-sidebar-collapsed .em-main {
 .layout-main-section-wrapper {
   margin: 0 !important;
   padding: 0 !important;
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-}
-
-/* When no form side-section is present, let the main wrapper spread
-   edge-to-edge. When one IS present, Bootstrap's col grid shares the
-   row — don't force width:100% or it will squash the sidebar off. */
-.row.layout-main:not(:has(.layout-side-section .form-sidebar))
-  .layout-main-section-wrapper {
   width: 100% !important;
   max-width: none !important;
+  flex: 1 !important;
 }
 
 /* The desk main body — take full available height, edge-to-edge */
@@ -168,8 +248,8 @@ body.em-sidebar-collapsed .em-main {
   left: 0;
   bottom: 0;
   width: var(--em-sidebar-w);
-  background: #ffffff;
-  border-right: 1px solid var(--em-gray-200);
+  background: var(--em-surface);
+  border-right: 1px solid var(--em-border);
   z-index: 1040;
   display: flex;
   flex-direction: column;
@@ -187,7 +267,7 @@ body.em-sidebar-collapsed .em-sidebar {
   display: flex;
   align-items: center;
   padding: 0 16px;
-  border-bottom: 1px solid var(--em-gray-200);
+  border-bottom: 1px solid var(--em-border);
   flex-shrink: 0;
 }
 
@@ -251,9 +331,9 @@ body.em-sidebar-collapsed .em-brand-text { display: none; }
 
 .em-search-input {
   width: 100%;
-  border: 1px solid var(--em-gray-200);
+  border: 1px solid var(--em-border);
   border-radius: 8px;
-  background: var(--em-gray-50);
+  background: var(--em-surface-alt);
   font-size: 12px;
   padding: 7px 10px 7px 32px;
   color: var(--em-gray-800);
@@ -262,7 +342,7 @@ body.em-sidebar-collapsed .em-brand-text { display: none; }
 
 .em-search-input:focus {
   outline: none;
-  background: #ffffff;
+  background: var(--em-surface);
   border-color: var(--em-primary);
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
@@ -275,7 +355,7 @@ body.em-sidebar-collapsed .em-sidebar-search { display: none; }
   gap: 4px;
   padding: 4px;
   margin: 6px 14px 8px;
-  background: var(--em-gray-100);
+  background: var(--em-surface-muted);
   border-radius: 8px;
   flex-shrink: 0;
 }
@@ -299,7 +379,7 @@ body.em-sidebar-collapsed .em-sidebar-search { display: none; }
 
 .em-tab:hover { color: var(--em-primary); }
 .em-tab.active {
-  background: #ffffff;
+  background: var(--em-surface);
   color: var(--em-primary);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
 }
@@ -512,12 +592,12 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 /* 4. NAVBAR (Frappe's native — restyled) */
 .sticky-top {
   z-index: 1030 !important;
-  background: #ffffff;
+  background: var(--em-surface);
 }
 
 .navbar {
-  background: #ffffff !important;
-  border-bottom: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface) !important;
+  border-bottom: 1px solid var(--em-border) !important;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
   height: var(--em-navbar-h) !important;
   padding: 0 !important;
@@ -554,14 +634,14 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 }
 .search-bar .awesomplete input {
   border-radius: 10px !important;
-  border: 1px solid var(--em-gray-200) !important;
-  background: var(--em-gray-50) !important;
+  border: 1px solid var(--em-border) !important;
+  background: var(--em-surface-alt) !important;
   font-size: 13px !important;
   height: 34px !important;
   padding-left: 36px !important;
 }
 .search-bar .awesomplete input:focus {
-  background: #ffffff !important;
+  background: var(--em-surface) !important;
   border-color: var(--em-primary) !important;
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.12) !important;
 }
@@ -574,15 +654,15 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   transition: background 0.15s ease;
 }
 .navbar .nav-link:hover {
-  background: var(--em-gray-100) !important;
+  background: var(--em-surface-muted) !important;
   color: var(--em-gray-900) !important;
 }
-.navbar .vertical-bar { border-color: var(--em-gray-200) !important; height: 22px !important; }
+.navbar .vertical-bar { border-color: var(--em-border) !important; height: 22px !important; }
 
 .dropdown-navbar-user .nav-link {
   padding: 4px 4px 4px 8px !important;
-  background: var(--em-gray-50) !important;
-  border: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface-alt) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 20px !important;
 }
 .dropdown-navbar-user .avatar { width: 26px !important; height: 26px !important; }
@@ -603,15 +683,15 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   transition: all 0.15s ease;
 }
 .em-sidebar-toggle:hover {
-  background: var(--em-gray-100);
+  background: var(--em-surface-muted);
   color: var(--em-primary);
 }
 .em-sidebar-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 
 /* 5. PAGE HEAD — sticky top bar with title + actions. */
 .page-head {
-  background: #ffffff !important;
-  border-bottom: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface) !important;
+  border-bottom: 1px solid var(--em-border) !important;
   box-shadow: none !important;
   padding: 8px 0 !important;
   margin: 0 !important;
@@ -754,8 +834,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  border: 1px solid var(--em-gray-200) !important;
-  background: #ffffff !important;
+  border: 1px solid var(--em-border) !important;
+  background: var(--em-surface) !important;
   color: var(--em-gray-600) !important;
   border-radius: 8px !important;
   overflow: visible !important;
@@ -765,7 +845,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .page-actions .btn.icon-btn:hover,
 .page-actions .prev-btn:hover,
 .page-actions .next-btn:hover {
-  background: var(--em-gray-50) !important;
+  background: var(--em-surface-alt) !important;
   color: var(--em-primary) !important;
   border-color: var(--em-primary) !important;
 }
@@ -876,7 +956,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .grid-row.grid-row-modified,
 .grid-row.editable-row,
 .grid-row.grid-row-selected {
-  background: #ffffff !important;
+  background: var(--em-surface) !important;
 }
 
 /* But keep the checkbox-selected state visible */
@@ -949,8 +1029,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 }
 
 .layout-main-section {
-  background: #ffffff !important;
-  border: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 10px !important;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
   padding: 0 !important;
@@ -984,7 +1064,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 /* Frappe list wrapper — no extra padding */
 .frappe-list,
 .form-page {
-  background: #ffffff !important;
+  background: var(--em-surface) !important;
   padding: 0 !important;
   margin: 0 !important;
 }
@@ -998,7 +1078,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .list-row-container,
 .result,
 .result-list {
-  background: #ffffff !important;
+  background: var(--em-surface) !important;
 }
 
 /* Filter section above the list */
@@ -1007,8 +1087,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .filters-section,
 .standard-filter-section,
 .list-view .list-filters {
-  background: var(--em-gray-50) !important;
-  border-bottom: 1px solid var(--em-gray-100) !important;
+  background: var(--em-surface-alt) !important;
+  border-bottom: 1px solid var(--em-border) !important;
   padding: 10px 24px !important;
   margin: 0 !important;
   display: flex;
@@ -1022,8 +1102,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .standard-filter-section .form-control {
   height: 32px !important;
   border-radius: 6px !important;
-  border: 1px solid var(--em-gray-200) !important;
-  background: #ffffff !important;
+  border: 1px solid var(--em-border) !important;
+  background: var(--em-surface) !important;
   font-size: 12px !important;
   padding: 4px 10px !important;
   min-width: 120px;
@@ -1041,7 +1121,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 
 /* Page body wrapper */
 .page-body {
-  background: #ffffff !important;
+  background: var(--em-surface) !important;
   padding: 0 !important;
   margin: 0 !important;
   min-height: calc(100vh - var(--em-navbar-h) - 56px) !important;
@@ -1078,8 +1158,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 /* Pagination — stick to bottom, tidy */
 .list-paging-area {
   padding: 12px 24px !important;
-  background: var(--em-gray-50) !important;
-  border-top: 1px solid var(--em-gray-100) !important;
+  background: var(--em-surface-alt) !important;
+  border-top: 1px solid var(--em-border) !important;
   display: flex !important;
   align-items: center;
   gap: 6px;
@@ -1093,7 +1173,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 
 /* 7. FORMS */
 .form-tabs .nav-tabs {
-  border-bottom: 1px solid var(--em-gray-200) !important;
+  border-bottom: 1px solid var(--em-border) !important;
   padding: 0 8px;
   background: transparent;
 }
@@ -1128,7 +1208,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   text-transform: none !important;
   letter-spacing: 0 !important;
 }
-.form-section.card-section { border-bottom: 1px solid var(--em-gray-100) !important; padding: 8px 0 !important; }
+.form-section.card-section { border-bottom: 1px solid var(--em-border) !important; padding: 8px 0 !important; }
 
 .frappe-control .control-label,
 .frappe-control label {
@@ -1141,11 +1221,11 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .frappe-control input:not([type="checkbox"]):not([type="radio"]),
 .frappe-control select,
 .frappe-control textarea {
-  border: 1px solid var(--em-gray-200) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 8px !important;
   font-size: 13px !important;
   color: var(--em-gray-900) !important;
-  background: #ffffff !important;
+  background: var(--em-surface) !important;
   padding: 6px 10px !important;
   min-height: 34px;
 }
@@ -1159,13 +1239,13 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 }
 
 .frappe-control .like-disabled-input {
-  background: var(--em-gray-50) !important;
+  background: var(--em-surface-alt) !important;
   color: var(--em-gray-700) !important;
 }
 
 .grid-heading-row {
-  background: var(--em-gray-50) !important;
-  border-bottom: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface-alt) !important;
+  border-bottom: 1px solid var(--em-border) !important;
 }
 .grid-heading-row .grid-head-col .static-area {
   font-size: 11px !important;
@@ -1173,8 +1253,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   color: var(--em-gray-400) !important;
   text-transform: uppercase;
 }
-.grid-row { border-bottom: 1px solid var(--em-gray-100) !important; }
-.grid-row:hover { background: var(--em-gray-50) !important; }
+.grid-row { border-bottom: 1px solid var(--em-border) !important; }
+.grid-row:hover { background: var(--em-surface-alt) !important; }
 
 /* Grid cells: allow overflow so autocomplete/link-picker dropdowns
    escape the cell. Do NOT force display: block on .static-area —
@@ -1235,7 +1315,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .grid-row input:focus,
 .grid-row select:focus,
 .grid-row textarea:focus {
-  background: #ffffff !important;
+  background: var(--em-surface) !important;
   border: 1px solid var(--em-primary) !important;
   box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1) !important;
   outline: none !important;
@@ -1247,8 +1327,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .grid-form {
   position: relative !important;
   z-index: 10;
-  background: #ffffff !important;
-  border: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 8px !important;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
   padding: 12px !important;
@@ -1257,7 +1337,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 
 /* Grid form heading strip */
 .grid-form .grid-heading {
-  background: var(--em-gray-50) !important;
+  background: var(--em-surface-alt) !important;
   padding: 8px 10px !important;
   border-radius: 6px !important;
   margin-bottom: 8px;
@@ -1276,14 +1356,14 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 
 /* Datepicker visual polish */
 .datepicker {
-  background: #ffffff !important;
-  border: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 10px !important;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
   padding: 8px !important;
 }
 .datepicker .datepicker--nav {
-  border-bottom: 1px solid var(--em-gray-100);
+  border-bottom: 1px solid var(--em-border);
   margin-bottom: 4px;
   padding-bottom: 4px;
 }
@@ -1318,7 +1398,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 }
 
 .btn-default {
-  background: #ffffff !important;
+  background: var(--em-surface) !important;
   border: 1px solid var(--em-gray-300) !important;
   color: var(--em-gray-700) !important;
   font-weight: 500 !important;
@@ -1326,29 +1406,29 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   padding: 6px 14px !important;
 }
 .btn-default:hover {
-  background: var(--em-gray-50) !important;
+  background: var(--em-surface-alt) !important;
   border-color: var(--em-gray-400) !important;
 }
 
 .icon-btn {
   border-radius: 8px !important;
-  border: 1px solid var(--em-gray-200) !important;
-  background: #ffffff !important;
+  border: 1px solid var(--em-border) !important;
+  background: var(--em-surface) !important;
   color: var(--em-gray-500) !important;
 }
-.icon-btn:hover { background: var(--em-gray-50) !important; color: var(--em-gray-800) !important; }
+.icon-btn:hover { background: var(--em-surface-alt) !important; color: var(--em-gray-800) !important; }
 
 /* 9. LIST VIEW */
 .list-row {
-  border-bottom: 1px solid var(--em-gray-100) !important;
+  border-bottom: 1px solid var(--em-border) !important;
   font-size: 13px !important;
   padding: 12px 16px !important;
 }
 .list-row:hover { background: var(--em-blue-50) !important; }
 
 .list-row-head {
-  background: var(--em-gray-50) !important;
-  border-bottom: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface-alt) !important;
+  border-bottom: 1px solid var(--em-border) !important;
   border-radius: 10px 10px 0 0;
 }
 .list-row-head .list-header-col {
@@ -1378,7 +1458,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .indicator-pill.blue,  .indicator-pill[data-color="blue"]  { color: var(--em-primary) !important; background: var(--em-blue-50) !important; }
 .indicator-pill.orange,.indicator-pill[data-color="orange"]{ color: #d97706 !important; background: #fffbeb !important; }
 .indicator-pill.yellow,.indicator-pill[data-color="yellow"]{ color: #b45309 !important; background: #fef3c7 !important; }
-.indicator-pill.gray,  .indicator-pill.grey                { color: #4b5563 !important; background: var(--em-gray-100) !important; }
+.indicator-pill.gray,  .indicator-pill.grey                { color: #4b5563 !important; background: var(--em-surface-muted) !important; }
 .indicator-pill.purple { color: #7c3aed !important; background: #f5f3ff !important; }
 
 /* Round indicator dot — used in modal headers, list statuses, etc. */
@@ -1408,7 +1488,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .indicator.pink,     .indicator-right.pink     { background: #ec4899 !important; }
 .indicator.cyan,     .indicator-right.cyan     { background: #06b6d4 !important; }
 .indicator.black,    .indicator-right.black    { background: #0f172a !important; }
-.indicator.white,    .indicator-right.white    { background: #ffffff !important; border: 1px solid var(--em-gray-300) !important; }
+.indicator.white,    .indicator-right.white    { background: var(--em-surface) !important; border: 1px solid var(--em-gray-300) !important; }
 
 /* Modal header title with indicator — align nicely */
 .modal-header .title-section,
@@ -1451,7 +1531,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 .msg-box {
   border-radius: 10px !important;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
-  border: 1px solid var(--em-gray-200) !important;
+  border: 1px solid var(--em-border) !important;
 }
 
 .desk-alert.red   { border-left: 3px solid #ef4444 !important; }
@@ -1475,7 +1555,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 }
 .modal-header .modal-actions .btn:hover,
 .modal-header button.close:hover {
-  background: var(--em-gray-100) !important;
+  background: var(--em-surface-muted) !important;
   color: var(--em-gray-900) !important;
 }
 .modal-header .modal-actions .btn svg,
@@ -1499,10 +1579,10 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 
 /* 11. WIDGETS / SHORTCUTS / CARDS */
 .widget {
-  border: 1px solid var(--em-gray-200) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 12px !important;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
-  background: #ffffff !important;
+  background: var(--em-surface) !important;
   transition: all 0.18s ease;
 }
 .widget:hover {
@@ -1512,7 +1592,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 
 .shortcut-widget-box {
   background: linear-gradient(135deg, #ffffff 0%, var(--em-blue-50) 100%) !important;
-  border: 1px solid var(--em-gray-200) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 12px !important;
   padding: 14px 16px !important;
   cursor: pointer;
@@ -1545,7 +1625,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   color: #ffffff !important;
 }
 
-.number-card { border-radius: 12px !important; border: 1px solid var(--em-gray-200) !important; }
+.number-card { border-radius: 12px !important; border: 1px solid var(--em-border) !important; }
 .number-card .number-card-number {
   color: var(--em-primary) !important;
   font-weight: 800 !important;
@@ -1553,8 +1633,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 }
 
 .links-widget-box {
-  background: #ffffff !important;
-  border: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 12px !important;
   padding: 16px !important;
 }
@@ -1564,7 +1644,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   color: var(--em-primary) !important;
   margin-bottom: 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--em-gray-100);
+  border-bottom: 1px solid var(--em-border);
 }
 .links-widget-box .link-item {
   padding: 6px 10px !important;
@@ -1583,12 +1663,12 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   border-radius: 14px !important;
   box-shadow: 0 25px 60px rgba(15, 23, 42, 0.2) !important;
 }
-.modal-header { border-bottom: 1px solid var(--em-gray-100) !important; padding: 16px 20px !important; }
+.modal-header { border-bottom: 1px solid var(--em-border) !important; padding: 16px 20px !important; }
 .modal-title { font-size: 16px !important; font-weight: 600 !important; }
-.modal-footer { border-top: 1px solid var(--em-gray-100) !important; padding: 12px 20px !important; }
+.modal-footer { border-top: 1px solid var(--em-border) !important; padding: 12px 20px !important; }
 
 .dropdown-menu {
-  border: 1px solid var(--em-gray-200) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 10px !important;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
   padding: 6px !important;
@@ -1603,87 +1683,97 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   background: var(--em-blue-50) !important;
   color: var(--em-primary) !important;
 }
-.dropdown-divider { border-top-color: var(--em-gray-100) !important; margin: 4px 0 !important; }
+.dropdown-divider { border-top-color: var(--em-border) !important; margin: 4px 0 !important; }
 
-/* 12b. FORM SIDE-SECTION — the native Frappe form sidebar (Assigned To,
-   Attachments, Tags, Reviews, Shared, Follow). Restyled to look like a
-   right-side companion card to the main form card. Only shown when a
-   .form-sidebar lives inside — list and workspace side-sections are
-   still hidden by the rule at the top. */
-.layout-side-section {
-  padding: 12px 14px 12px 0 !important;
-  flex: 0 0 var(--em-form-side-w);
-  max-width: var(--em-form-side-w);
+/* 12b. FORM META CHIPS — compact buttons injected into the page-head
+   title area by slate.js. They surface the native form-sidebar
+   actions (Assign / Attach / Tag / Share) as always-visible chips next
+   to the document title. Clicking a chip programmatically triggers the
+   corresponding hidden sidebar button, so Frappe owns all the real UX
+   (dialogs, validation, uploads) and we just provide the entry point. */
+.em-meta-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
 }
 
-.layout-side-section .form-sidebar {
-  display: block !important;
-  position: sticky;
-  top: calc(var(--em-navbar-h) + 68px);
-  background: #ffffff;
-  border: 1px solid var(--em-gray-200);
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-  max-height: calc(100vh - var(--em-navbar-h) - 90px);
-  overflow-y: auto;
-  font-size: 12px;
-  visibility: visible !important;
-  opacity: 1 !important;
+.em-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--em-surface-muted);
+  border: 1px solid transparent;
+  color: var(--em-gray-700);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1;
 }
 
-.form-sidebar .sidebar-label,
-.form-sidebar .form-sidebar-stats .section-head,
-.form-sidebar .form-section .section-head {
-  font-size: 10px !important;
-  font-weight: 700 !important;
-  color: var(--em-gray-500) !important;
+.em-meta-chip:hover {
+  background: var(--em-blue-50);
+  border-color: var(--em-primary);
+  color: var(--em-primary);
+}
+
+.em-meta-chip svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Count / "+" badge after the icon */
+.em-meta-chip .em-chip-count {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* "Has content" variant — tinted blue so you can see at a glance
+   that there are attachments / assignees / tags on this doc */
+.em-meta-chip.has-content {
+  background: var(--em-blue-50);
+  color: var(--em-primary);
+}
+
+.em-meta-chip.has-content:hover {
+  background: var(--em-blue-100);
+  border-color: var(--em-primary);
+}
+
+/* Avatars stacked inside the Assigned chip */
+.em-meta-chip .em-chip-avatars {
+  display: inline-flex;
+  margin-right: 2px;
+}
+.em-meta-chip .em-chip-avatars .em-chip-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--em-primary);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+  margin-left: -5px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 10px 0 6px !important;
-  background: transparent !important;
-  border-left: none !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
 }
-
-.form-sidebar .form-assignments,
-.form-sidebar .form-attachments,
-.form-sidebar .form-tags,
-.form-sidebar .form-shared,
-.form-sidebar .form-reviews,
-.form-sidebar .form-sidebar-stats,
-.form-sidebar .form-document-info {
-  margin-bottom: 10px;
+.em-meta-chip .em-chip-avatars .em-chip-avatar:first-child {
+  margin-left: 0;
 }
-
-.form-sidebar .avatar { width: 22px !important; height: 22px !important; }
-
-.form-sidebar .add-attachment-btn,
-.form-sidebar .add-assignment-btn,
-.form-sidebar .add-tags-btn,
-.form-sidebar .add-review-btn,
-.form-sidebar .form-tags .btn,
-.form-sidebar .form-attachments .btn {
-  font-size: 12px !important;
-  color: var(--em-primary) !important;
-  background: transparent !important;
-  border: none !important;
-  padding: 2px 0 !important;
-}
-
-.form-sidebar .list-unstyled { padding-left: 0 !important; }
-.form-sidebar .attachment-row,
-.form-sidebar .assignment-row,
-.form-sidebar .tag-row {
-  padding: 4px 0 !important;
-  font-size: 12px !important;
-  color: var(--em-gray-700) !important;
-}
-
-/* Hide the mobile-only in-page sidebar toggle that Frappe injects for
-   small screens — our em-sidebar replaces it. */
-.layout-side-section .close-sidebar { display: none !important; }
 
 /* 13. LOGIN PAGE — no shell */
 body[data-route="login"] .em-sidebar,
@@ -1709,7 +1799,7 @@ body[data-route="login"] .em-main { margin-left: 0; }
 
 .awesomplete ul {
   border-radius: 10px !important;
-  border: 1px solid var(--em-gray-200) !important;
+  border: 1px solid var(--em-border) !important;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
   padding: 5px !important;
 }
@@ -1729,7 +1819,7 @@ body[data-route="login"] .em-main { margin-left: 0; }
 .widget-group .widget-group-head .widget-group-title { font-size: 16px !important; }
 
 .frappe-card {
-  border: 1px solid var(--em-gray-200) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 12px !important;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
 }
@@ -1746,18 +1836,15 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--em-primary); }
   .em-sidebar.em-mobile-open { transform: translateX(0); }
   .em-main { margin-left: 0 !important; }
 
-  /* Form side-section stacks and takes full width on small screens.
-     Hide it there — not enough room, and it would push the form down. */
-  .layout-side-section:has(.form-sidebar) {
-    display: none !important;
-  }
-
   /* Reduce the floating-card side gaps on small screens */
   .layout-main-section { margin: 8px 8px !important; }
+
+  /* Chips wrap below the title on narrow viewports */
+  .em-meta-chips { margin-left: 0; margin-top: 4px; }
 }
 
 /* 17. RTL */
-[dir="rtl"] .em-sidebar { left: auto; right: 0; border-right: none; border-left: 1px solid var(--em-gray-200); }
+[dir="rtl"] .em-sidebar { left: auto; right: 0; border-right: none; border-left: 1px solid var(--em-border); }
 [dir="rtl"] .em-main { margin-left: 0; margin-right: var(--em-sidebar-w); }
 
 /* 18. WORKSPACE "+" / ADD BUTTONS */
@@ -1843,8 +1930,8 @@ body:has(.ce-popover--opened) .btn-primary:hover {
 /* Popover look */
 .ce-popover--opened,
 .ce-popover__container {
-  background: #ffffff !important;
-  border: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 10px !important;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.15) !important;
   padding: 6px !important;
@@ -1883,8 +1970,8 @@ body:has(.ce-popover--opened) .btn-primary:hover {
 
 .ce-toolbar__plus,
 .ce-toolbar__settings-btn {
-  background: #ffffff !important;
-  border: 1px solid var(--em-gray-200) !important;
+  background: var(--em-surface) !important;
+  border: 1px solid var(--em-border) !important;
   border-radius: 8px !important;
   color: var(--em-primary) !important;
   width: 28px !important;
@@ -1947,7 +2034,7 @@ body:has(.ce-popover--opened) .btn-primary:hover {
   gap: 6px;
   visibility: visible !important;
   opacity: 1 !important;
-  background: #ffffff !important;
+  background: var(--em-surface) !important;
   border: 1px dashed var(--em-primary) !important;
   color: var(--em-primary) !important;
   padding: 6px 14px !important;
