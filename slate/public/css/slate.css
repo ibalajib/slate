@@ -1224,8 +1224,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   border: 1px solid var(--em-border) !important;
   border-radius: 8px !important;
   font-size: 13px !important;
-  color: var(--em-gray-900) !important;
-  background: var(--em-surface) !important;
+  color: var(--em-text) !important;
+  background: var(--em-input-bg) !important;
   padding: 6px 10px !important;
   min-height: 34px;
 }
@@ -1239,8 +1239,8 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 }
 
 .frappe-control .like-disabled-input {
-  background: var(--em-surface-alt) !important;
-  color: var(--em-gray-700) !important;
+  background: var(--em-input-disabled) !important;
+  color: var(--em-text-muted) !important;
 }
 
 .grid-heading-row {
@@ -1399,15 +1399,45 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 
 .btn-default {
   background: var(--em-surface) !important;
-  border: 1px solid var(--em-gray-300) !important;
-  color: var(--em-gray-700) !important;
+  border: 1px solid var(--em-border-strong) !important;
+  color: var(--em-text) !important;
   font-weight: 500 !important;
   border-radius: 8px !important;
   padding: 6px 14px !important;
 }
 .btn-default:hover {
-  background: var(--em-surface-alt) !important;
-  border-color: var(--em-gray-400) !important;
+  background: var(--em-hover-bg) !important;
+  border-color: var(--em-primary) !important;
+  color: var(--em-primary) !important;
+}
+
+/* In dark mode the filter-bar and the filter-button both land on
+   dark surfaces; nudge the button to the slightly-lighter surface
+   so it reads as a distinct interactive element. */
+[data-theme="dark"] .filter-selector .btn,
+[data-theme="dark"] .list-filters .btn,
+[data-theme="dark"] .list-actions .btn {
+  background: var(--em-surface-muted) !important;
+  border-color: var(--em-border-strong) !important;
+  color: var(--em-text) !important;
+}
+[data-theme="dark"] .filter-selector .btn:hover,
+[data-theme="dark"] .list-filters .btn:hover {
+  background: var(--em-hover-bg) !important;
+  border-color: var(--em-primary) !important;
+  color: var(--em-primary) !important;
+}
+
+/* Frappe's "N filters applied" count badge inside the filter button */
+.filter-button .filter-count,
+.filter-button[data-filter-count]::after {
+  background: var(--em-primary);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 0 6px;
+  margin-left: 4px;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 .icon-btn {
@@ -1591,7 +1621,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
 }
 
 .shortcut-widget-box {
-  background: linear-gradient(135deg, #ffffff 0%, var(--em-blue-50) 100%) !important;
+  background: linear-gradient(135deg, var(--em-surface) 0%, var(--em-hover-bg) 100%) !important;
   border: 1px solid var(--em-border) !important;
   border-radius: 12px !important;
   padding: 14px 16px !important;
@@ -1767,7 +1797,7 @@ body.em-sidebar-collapsed .em-nav-children { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #ffffff;
+  border: 1.5px solid var(--em-surface);
   margin-left: -5px;
   text-transform: uppercase;
 }

@@ -29,7 +29,9 @@
     <div class="em-sidebar-brand">
         <a href="/app" class="em-brand-link">
             <span class="em-brand-icon">{{ slate_logo_initial or 'S' }}</span>
-            <span class="em-brand-text">{{ slate_brand or 'Slate' }}</span>
+            {%- if slate_brand -%}
+                <span class="em-brand-text">{{ slate_brand }}</span>
+            {%- endif -%}
         </a>
     </div>
 

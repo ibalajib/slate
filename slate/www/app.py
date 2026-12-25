@@ -68,9 +68,11 @@ def get_context(context):
         ),
         "menu_data": menu_data,
         "app_logo": boot.get("app_logo_url"),
-        # Brand defaults; deployments override by setting
-        # `slate_brand` / `slate_logo_initial` in site_config.json.
-        "slate_brand": frappe.conf.get("slate_brand") or "Slate",
+        # Brand: by default the sidebar shows only the square logo
+        # tile; deployments that want text next to it set `slate_brand`
+        # in site_config.json. The `slate_logo_initial` controls the
+        # single letter rendered inside the logo tile.
+        "slate_brand": frappe.conf.get("slate_brand") or "",
         "slate_logo_initial": frappe.conf.get("slate_logo_initial") or "S",
         "favicon": (
             frappe.get_website_settings("favicon")
